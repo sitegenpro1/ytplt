@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlaylistDownloader — Offline Learning for Students</title>
+  <meta name="description" content="PlaylistDownloader: a simple, user-friendly browser tool to extract a YouTube playlist ID, show a video list, and run sequential simulated downloads with progress. No backend required." />
+  <meta name="keywords" content="YouTube playlist downloader, download youtube playlist, offline learning, playlist downloader, playlist download tool" />
+  <link rel="canonical" href="./" />
+  <meta name="robots" content="index,follow" />
+
+  <meta property="og:title" content="PlaylistDownloader — Offline Learning for Students" />
+  <meta property="og:description" content="User-friendly tool to extract a YouTube playlist ID, list videos and simulate sequential downloads in your browser. Upload to cPanel and run." />
+  <meta property="og:type" content="website" />
+
+  <!-- FAQ structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"How do I use the PlaylistDownloader?",
+        "acceptedAnswer":{"@type":"Answer","text":"Paste a YouTube playlist URL into the input on the homepage, click Analyze & Start. The tool extracts the playlist ID, displays the video list, and processes videos one-by-one showing progress."}
+      },
+      {
+        "@type":"Question",
+        "name":"Does this tool store or upload videos?",
+        "acceptedAnswer":{"@type":"Answer","text":"No. This browser-only tool does not upload or store videos on a server. It creates small local files to demonstrate the download flow. Always respect copyright and terms of use."}
+      },
+      {
+        "@type":"Question",
+        "name":"What if my browser blocks downloads?",
+        "acceptedAnswer":{"@type":"Answer","text":"If the browser blocks automatic downloads, a friendly message will explain how to allow downloads or how to manually access the files from your downloads bar."}
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html" class="brand">PlaylistDownloader</a>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="how-to.html" class="nav-link">How To</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <a href="dmca.html" class="nav-link">DMCA</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <h1>Download YouTube Playlists for Offline Learning</h1>
+          <p class="subtitle">Fast, simple, and user-friendly — extract a playlist, view the videos, and download them one-by-one with clear progress and status. No account, no backend, no complex setup.</p>
+
+          <ul class="benefits">
+            <li><strong>One-step playlist processing:</strong> paste a playlist URL and start the flow.</li>
+            <li><strong>Clear progress:</strong> watch videos download sequentially with a progress bar and status badges.</li>
+            <li><strong>Works in your browser:</strong> download files locally without server storage.</li>
+          </ul>
+
+          <p class="cta-note">Try it now — paste a YouTube playlist URL in the tool panel at right.</p>
+        </div>
+
+        <!-- TOOL CARD -->
+        <aside class="tool-card" aria-labelledby="toolHeading">
+          <h2 id="toolHeading">Playlist Downloader — Start Here</h2>
+
+          <label class="sr-only" for="playlistUrl">YouTube playlist URL</label>
+          <div class="form-row">
+            <input id="playlistUrl" type="url" placeholder="Paste playlist URL (e.g. https://www.youtube.com/playlist?list=PL...)" />
+            <button id="startBtn" class="btn">Analyze & Start</button>
+          </div>
+
+          <div id="loader" class="loader hidden" aria-hidden="true">
+            <div class="spinner" role="status" aria-hidden="true"></div>
+            <div id="loaderText" class="loader-text">Preparing...</div>
+          </div>
+
+          <div id="info" class="info hidden">
+            <p><strong>Playlist ID:</strong> <span id="playlistId"></span></p>
+            <p><strong>Total videos:</strong> <span id="totalVideos">0</span></p>
+            <p>Status: <span id="currentStatus">Idle</span></p>
+          </div>
+
+          <div id="progressWrap" class="progress-wrap hidden" aria-hidden="true">
+            <div class="progress-label"><span id="downloadLabel">Waiting</span></div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <div id="progressBar" class="progress-bar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <ul id="videoList" class="video-list" aria-live="polite"></ul>
+
+          <div id="messages" class="messages" aria-live="polite"></div>
+
+          <p class="small-muted">Important: This browser tool creates local files to illustrate the download flow and does not contact YouTube servers or host video content. Always respect copyright and platform terms.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LONGFORM: user-focused content -->
+    <section class="content wrap">
+      <article class="card">
+        <h2>Unlocking Offline Learning: Why PlaylistDownloader Helps Students</h2>
+
+        <p>Imagine collecting an entire course playlist and being able to watch it on a train, in a dorm with unreliable Wi‑Fi, or anywhere without internet. PlaylistDownloader is built for learners who want simple offline access to playlists they have rights to use. Paste a playlist URL, review the video list, and the tool will handle downloads in a clear, step‑by‑step flow so you stay focused on learning — not on clicks and settings.</p>
+
+        <h3>Designed for learners, not for setup</h3>
+        <p>The user interface is clean and straightforward: paste, analyze, and start. Every video shows a status: Pending → Downloading → Completed. A progress bar guides you and a clear message explains next steps if downloads are blocked by your browser. No sign-up, no confusing options — just a simple path to offline viewing.</p>
+
+        <h3>Helpful features</h3>
+        <ul>
+          <li><strong>Sequential downloads:</strong> files are processed one-by-one so you can monitor progress.</li>
+          <li><strong>Status badges:</strong> instantly know which videos are pending, downloading, or done.</li>
+          <li><strong>Progress bar & messages:</strong> clear feedback while the tool runs.</li>
+        </ul>
+
+        <h3>Respecting copyright and safety</h3>
+        <p>Use PlaylistDownloader only for content you have permission to save or for public, educational materials. The tool runs entirely in your browser and creates local files; it does not upload or store files on a server. If you plan to keep or share downloaded files, ensure you comply with copyright rules.</p>
+
+        <h3>Quick user tips</h3>
+        <ol>
+          <li>Paste a valid YouTube playlist URL into the box and click <strong>Analyze &amp; Start</strong>.</li>
+          <li>Watch the list populate and the progress update as videos are processed one-by-one.</li>
+          <li>If your browser prevents downloads, follow the onscreen instructions to allow downloads or manually open files from the browser download bar.</li>
+        </ol>
+
+        <p class="conclusion">PlaylistDownloader makes offline learning straightforward and reliable for students and learners. Use it to organize playlists and access learning materials when you need them most.</p>
+      </article>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="wrap grid-2">
+      <div class="card small">
+        <h3>Need help?</h3>
+        <p>See step-by-step user instructions on the <a href="how-to.html" class="link">How To</a> page or check common answers in the <a href="faq.html" class="link">FAQ</a>.</p>
+      </div>
+
+      <div class="card small">
+        <h3>Legal & DMCA</h3>
+        <p>For copyright guidance and takedown requests, visit the <a href="dmca.html" class="link">DMCA</a> page.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer wrap">
+      <div class="footer-inner">
+        <p>© PlaylistDownloader. For responsible personal use of public and permitted content.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="about.html">About</a>
+          <a href="how-to.html">How To</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="dmca.html">DMCA</a>
+        </nav>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
